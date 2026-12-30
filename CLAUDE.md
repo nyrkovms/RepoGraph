@@ -64,7 +64,9 @@ scripts/record_fixtures.sh       # re-record upstream responses for offline CI (
   `backend/uv.lock`, which the `api` image installs from; after changing dependencies run `uv lock` in `backend/`.
 - Integration tests need the stack: `docker compose up -d --build postgres redis api rpm-worker`, then
   `docker compose run --rm api pytest tests/integration`. They run offline against recorded upstream responses
-  (`HTTP_REPLAY_DIR`); never add tests that need the live internet to the default suite.
+  (`HTTP_REPLAY_DIR`); never add tests that need the live internet to the default suite. Nightly regenerates native
+  reference answers per ecosystem and overlays the artifacts before building the live integration image; it does
+  not rewrite the committed offline answers or fixtures.
 - The stand (`packagehub-stand`) holds long-lived data. Do not run `docker compose down -v` against it and do not
   drop its database. Take `scripts/stand.sh backup` before anything that changes its schema.
   The stand runs `main` from its own worktree `.claude/worktrees/stand` (detached; its `backups/` live there). To update
