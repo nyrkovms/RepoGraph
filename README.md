@@ -255,7 +255,9 @@ GitHub Actions workflow: [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
 - `backend-integration-tests`: миграции + seed + `pytest tests/integration` (стек с `rpm-worker`)
 - `acceptance-smoke`: Docker Compose stack + migrations + seed + `scripts/acceptance_smoke.sh`
 
-Nightly (`nightly.yml`): `live-integration-tests` и `live-acceptance-smoke` против живых источников.
+Nightly (`nightly.yml`): `live-resolver-references` перегенерирует эталоны нативными инструментами по экосистемам;
+`live-integration-tests` сравнивает результаты на живых источниках со свежими эталонами, `live-acceptance-smoke`
+проверяет API. Сохранённые эталоны и HTTP-фикстуры обычного CI не меняются.
 
 ### Offline fixtures
 
@@ -269,7 +271,9 @@ scripts/record_fixtures.sh
 ```
 
 The nightly workflow [`.github/workflows/nightly.yml`](.github/workflows/nightly.yml)
-runs the same flow against the live sources (02:30 UTC, or manually via `workflow_dispatch`).
+runs the same flow against the live sources (02:30 UTC, manually via `workflow_dispatch`, or on PRs changing the
+live reference pipeline). It generates fresh native-tool `expected.json` files as per-ecosystem artifacts, downloads
+those before building the API image, and fails on resolver differences. Generated answers are not committed.
 
 ## Implemented MVP slices (history)
 

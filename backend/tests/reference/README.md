@@ -30,7 +30,10 @@ of `(package, version)`. Cases live in `<ecosystem>/<case>/`:
 
 `tests/integration/test_resolver_reference.py` resolves every case through the API service on recorded upstream
 responses (`HTTP_REPLAY_DIR`, no network) and compares the sets; a case without `expected.json` is skipped. The
-metric is the share of matching `(package, version)` pairs, target 100%.
+metric is the share of matching `(package, version)` pairs, target 100%. Nightly runs the same comparison with live
+upstreams and fresh native-tool answers generated in separate per-ecosystem jobs; the answers are artifacts and
+replace `expected.json` only in that night's integration job, before the API image is built. The checked-in answers
+and recorded HTTP fixtures remain coupled for offline CI.
 
 Generating: `scripts/generate_resolver_references.sh [case-dir ...]` (live network, docker). Re-record the upstream
 responses the cases need with `HTTP_RECORD_DIR` when a case is added or its expectation changes.
